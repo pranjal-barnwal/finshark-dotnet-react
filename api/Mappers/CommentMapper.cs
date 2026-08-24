@@ -9,6 +9,8 @@ namespace api.Mappers
 {
     public static class CommentMapper
     {
+        // Comment model → CommentDto (for API responses)
+        // "CreatedBy" is derived from the navigation property AppUser.UserName
         public static CommentDto ToCommentDto(this Comment commentModel)
         {
             return new CommentDto
@@ -22,6 +24,7 @@ namespace api.Mappers
             };
         }
 
+        // CreateCommentDto → Comment model (stockId comes from the URL route, not the body)
         public static Comment ToCommentFromCreate(this CreateCommentDto commentDto, int stockId)
         {
             return new Comment

@@ -6,6 +6,9 @@ using api.Dtos.Comment;
 
 namespace api.Dtos.Stock
 {
+    // Response DTO: what the API returns for stock data.
+    // Separating this from the Model means we control exactly what's exposed.
+    // Includes nested CommentDtos — the client gets comments embedded in the stock response.
     public class StockDto
     {
         public int Id { get; set; }

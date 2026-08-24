@@ -5,6 +5,10 @@ using System.Threading.Tasks;
 
 namespace api.Dtos.Stock
 {
+    // Maps to the JSON response from Financial Modeling Prep API (external).
+    // Property names use camelCase to match the API's JSON field names.
+    // Newtonsoft.Json auto-maps these during deserialization.
+    // Only the fields we use get mapped to our Stock model via StockMappers.ToStockFromFMP()
     public class FMPStock
     {
         public string symbol { get; set; }

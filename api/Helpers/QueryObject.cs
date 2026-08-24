@@ -5,6 +5,10 @@ using System.Threading.Tasks;
 
 namespace api.Helpers
 {
+    // POCO (Plain Old C# Object) used to capture query string parameters.
+    // When used with [FromQuery] in a controller, ASP.NET auto-binds:
+    //   GET /api/stock?Symbol=AAPL&PageSize=10 → QueryObject { Symbol = "AAPL", PageSize = 10 }
+    // Defaults ensure the API works even without any query params.
     public class QueryObject
     {
         public string? Symbol { get; set; } = null;

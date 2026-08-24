@@ -26,6 +26,7 @@ namespace api.Repository
 
         public async Task<Portfolio> DeletePortfolio(AppUser appUser, string symbol)
         {
+            // Navigates through Portfolio → Stock to match by symbol (case-insensitive)
             var portfolioModel = await _context.Portfolios.FirstOrDefaultAsync(x => x.AppUserId == appUser.Id && x.Stock.Symbol.ToLower() == symbol.ToLower());
 
             if (portfolioModel == null)
@@ -38,6 +39,9 @@ namespace api.Repository
             return portfolioModel;
         }
 
+        // Returns Stock objects (not Portfolio objects) for the user's portfolio.
+        // Uses .Select() to project Portfolio rows into Stock shapes — like a SQL SELECT with JOIN.
+        // Node equivalent: Portfolio.find({ userId }).populate('stock').map(p => p.stock)
         public async Task<List<Stock>> GetUserPortfolio(AppUser user)
         {
             return await _context.Portfolios.Where(u => u.AppUserId == user.Id)

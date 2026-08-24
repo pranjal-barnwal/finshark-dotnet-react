@@ -20,8 +20,12 @@ namespace api.Controllers
     {
         private readonly ICommentRepository _commentRepo;
         private readonly IStockRepository _stockRepo;
+        // UserManager is provided by ASP.NET Identity — manages user CRUD operations.
+        // Node equivalent: a user service that wraps your User model with helpers.
         private readonly UserManager<AppUser> _userManager;
         private readonly IFMPService _fmpService;
+
+        // Multiple dependencies injected — .NET resolves all of them from the DI container
         public CommentController(ICommentRepository commentRepo,
         IStockRepository stockRepo, UserManager<AppUser> userManager,
         IFMPService fmpService)
@@ -62,6 +66,8 @@ namespace api.Controllers
             return Ok(comment.ToCommentDto());
         }
 
+        // POST /api/comment/AAPL — creates a comment on a stock identified by symbol
+        // {symbol:alpha} constraint: only matches alphabetic strings (no numbers)
         [HttpPost]
         [Route("{symbol:alpha}")]
         public async Task<IActionResult> Create([FromRoute] string symbol, CreateCommentDto commentDto)
@@ -69,10 +75,12 @@ namespace api.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            // First, check if the stock exists in our DB
             var stock = await _stockRepo.GetBySymbolAsync(symbol);
 
             if (stock == null)
             {
+                // Stock not in DB — try fetching from external Financial Modeling Prep API
                 stock = await _fmpService.FindStockBySymbolAsync(symbol);
                 if (stock == null)
                 {
@@ -80,10 +88,14 @@ namespace api.Controllers
                 }
                 else
                 {
+                    // Auto-create the stock in our DB for future use
                     await _stockRepo.CreateAsync(stock);
                 }
             }
 
+            // User.GetUsername() extracts the username from JWT claims.
+            // "User" is a built-in property on ControllerBase — it represents the authenticated user.
+            // Node equivalent: req.user.username (from Passport middleware)
             var username = User.GetUsername();
             var appUser = await _userManager.FindByNameAsync(username);
 

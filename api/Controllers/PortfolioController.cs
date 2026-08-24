@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers
 {
+    // All endpoints in this controller require authentication ([Authorize] on each method)
     [Route("api/portfolio")]
     [ApiController]
     public class PortfolioController : ControllerBase
@@ -29,10 +30,12 @@ namespace api.Controllers
             _fmpService = fmpService;
         }
 
+        // GET /api/portfolio — returns all stocks in the logged-in user's portfolio
         [HttpGet]
         [Authorize]
         public async Task<IActionResult> GetUserPortfolio()
         {
+            // Extract username from JWT token claims, then look up the full user record
             var username = User.GetUsername();
             var appUser = await _userManager.FindByNameAsync(username);
             var userPortfolio = await _portfolioRepo.GetUserPortfolio(appUser);

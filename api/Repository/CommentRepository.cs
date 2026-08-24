@@ -41,8 +41,10 @@ namespace api.Repository
 
         public async Task<List<Comment>> GetAllAsync(CommentQueryObject queryObject)
         {
+            // Include AppUser so we can access the commenter's username
             var comments = _context.Comments.Include(a => a.AppUser).AsQueryable();
 
+            // Filter by stock symbol via the navigation property (Comment → Stock.Symbol)
             if (!string.IsNullOrWhiteSpace(queryObject.Symbol))
             {
                 comments = comments.Where(s => s.Stock.Symbol == queryObject.Symbol);
@@ -59,6 +61,7 @@ namespace api.Repository
             return await _context.Comments.Include(a => a.AppUser).FirstOrDefaultAsync(c => c.Id == id);
         }
 
+        // FindAsync is a shortcut for finding by primary key — checks the local cache first
         public async Task<Comment?> UpdateAsync(int id, Comment commentModel)
         {
             var existingComment = await _context.Comments.FindAsync(id);

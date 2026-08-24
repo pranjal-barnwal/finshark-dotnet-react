@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace api.Dtos.Stock
 {
+    // DTO for POST /api/stock — defines what fields the client must send.
+    // Validation attributes are checked automatically by [ApiController].
+    // Node equivalent: a Joi/Zod schema for req.body validation.
     public class CreateStockRequestDto
     {
         [Required]
@@ -15,7 +18,7 @@ namespace api.Dtos.Stock
         [MaxLength(10, ErrorMessage = "Company Name cannot be over 10 over characters")]
         public string CompanyName { get; set; } = string.Empty;
         [Required]
-        [Range(1, 1000000000)]
+        [Range(1, 1000000000)] // Must be between 1 and 1 billion
         public decimal Purchase { get; set; }
         [Required]
         [Range(0.001, 100)]
