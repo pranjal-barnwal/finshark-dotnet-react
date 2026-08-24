@@ -1,6 +1,9 @@
-# FinShark — Stock Portfolio Tracker
+# FinShark - Stock Portfolio Tracker
 
 A full-stack stock portfolio application built with **ASP.NET Core 8** and **React (TypeScript)**. Users can register/login, browse stocks, leave comments, and manage a personal stock watchlist. Stock data is fetched from the [Financial Modeling Prep API](https://financialmodelingprep.com/).
+
+![Finshark landing page](./homepage.png)
+
 
 ## Tech Stack
 
